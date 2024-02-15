@@ -2,16 +2,14 @@
 
 int main() {
   int RANGE = 256; 
-  int ascii = 0;
   int characters[RANGE];
-  for (int i = 0; i < RANGE; ++i) {
-  characters[i] = ascii;
-  ascii++;
-  }
+  //for (int i = 0; i < RANGE; ++i) {
+  //characters[i];
+  //}
   int counter;
   for (int input = getchar(); input != EOF; input = getchar()) {
-    counter = input;
-    characters[input];
+    counter++;
+    characters[input] = characters[input] + 1;
     printf("%d\t %c\n", characters[input], characters[input]);
 
   }
