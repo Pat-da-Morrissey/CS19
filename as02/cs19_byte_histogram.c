@@ -1,24 +1,27 @@
 #include <stdio.h>
-
+#include <ctype.h>
 int main() {
   int RANGE = 256; 
-  int characters[RANGE];
-  //for (int i = 0; i < RANGE; ++i) {
-  //characters[i];
-  //}
-  int counter;
+  char characters[RANGE];
+  for(int i = 0; i < RANGE; ++i){
+  characters[i] = 0;
+  }
+  double counter = 0;
   for (int input = getchar(); input != EOF; input = getchar()) {
     counter++;
-    characters[input] = characters[input] + 1;
-    printf("%d\t %c\n", characters[input], characters[input]);
-
+    characters[input] += 1;
   }
+  for (int i = 0; i < RANGE; ++i){
+    double count = (characters[i]/counter)*100;
+    if(characters[i] > 0){
+      if (isprint(characters[i])){
+        printf("%d\t %c\t %d\t %.2f%%\n", i, i, characters[i], count);
+      }
+      else{
+        printf("%d\t _\t %d\t %.2f%%\n", i, characters[i], count);
+      }
 
-
-
-  for (int i = 0; i < RANGE; ++i){ //Test or something
-  //  printf("%d\n" , characters[i]);
+    }
   }
-
-
+  
 }
