@@ -14,8 +14,8 @@ int main() {
   for (int i = 0; i < RANGE; ++i) {
     double count = (characters[i]/counter)*100;
     if (characters[i] > 0) {
-      if (isprint(i)) { printf("%d\t %c\t %d\t %.2f%%\t", i, i, characters[i], count); }
-      else { printf ("%d\t _\t %d\t %.2f%%\t", i, characters[i], count); }
+      if (isprint(i)) { printf("%.3d\t %c\t %d\t %.2f%%\t", i, i, characters[i], count); }
+      else { printf ("%.3d\t _\t %d\t %.2f%%\t", i, characters[i], count); }
       for (int k = 0; k < count-1; ++k){ printf("%c", '*'); }
       printf ("\n");
     }
