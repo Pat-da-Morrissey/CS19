@@ -1,9 +1,11 @@
 #ifndef CS19_PYTHON_STRINGS_H_
 #define CS19_PYTHON_STRINGS_H_
  
-#include <stddef.h>  // for size_t
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+
  
 /**
  * Returns the number of occurrences of a given character in a string.
@@ -15,7 +17,7 @@
  * @param val the value to count
  * @return the number of occurrences of `val` in `str`
  */
-size_t cs19_str_count_char(const char *str, char val){
+size_t cs19_str_count_char(const char *str, char val){  //Done
 
   int length = strlen(str); 
   int counter = 0;
@@ -41,8 +43,22 @@ size_t cs19_str_count_char(const char *str, char val){
  * @param substr the substring to find
  * @return the number of occurrences of `substr` in `str`
  */
-size_t cs19_str_count_str(const char *str, const char *substr);
- 
+size_t cs19_str_count_str(const char *str, const char *substr){ //Needs to work fig statement
+
+  int length = strlen(str); 
+  int counter = 0;
+  int position = 0;
+  for(int i = 0; i < length; ++i){
+    if(*((str+i) + position) == *substr){
+      if(*((str+i) + position + 1) == *substr){
+        counter++;
+        position++;
+      }
+    }
+  }
+  printf("%d", counter);
+} 
+
 /**
  * Returns the lowest index in a string where a given character is found.
  *
@@ -53,7 +69,7 @@ size_t cs19_str_count_str(const char *str, const char *substr);
  * @param val the value to find
  * @return the lowest index in `str` where `val` is found, or `-1` if `val` is not found
  */
-int cs19_str_find_char(const char *str, char val){
+int cs19_str_find_char(const char *str, char val){  //Done
   
   int length = strlen(str); 
   int position = -1;
@@ -63,8 +79,6 @@ int cs19_str_find_char(const char *str, char val){
     }
   }
   printf("%d", position);
-
-
 }
  
 /**
@@ -79,8 +93,27 @@ int cs19_str_find_char(const char *str, char val){
  * @param substr the substring to find
  * @return the lowest index in `str` where `subtr` is found, or `-1` if `val` is not found
  */
-int cs19_str_find_str(const char *str, const char *substr);
- 
+int cs19_str_find_str(const char *str, const char *substr){ //Done
+  char blank[] = "";
+  int length = strlen(str); 
+  int position = -1;
+  for(int i = 0; i < length; ++i){
+    position++;
+    if(*((str+i)) == *substr){
+      if(*((str+i) + 1) == *substr){
+        break;
+      }
+    }
+    if(position + 1 == length){
+      position = -1;
+    }
+  }
+  if(*substr == *blank){
+     position = 0;
+   }
+  printf("%d", position);
+}; 
+
 /**
  * Returns a newly heap-allocated string which is the concatenation of the characters in another
  * string, with a separator string inserted between each character.
@@ -95,8 +128,23 @@ int cs19_str_find_str(const char *str, const char *substr);
  *         with the entirety of `sep` between each character. It is the caller's responsibility to
  *         free this string.
  */
-char *cs19_str_join(const char *str, const char *sep);
- 
+char *cs19_str_join(const char *str, const char *sep){  //Done
+  int length = strlen(str) + ((strlen(str) - 1) * strlen(sep));
+  int lengthsep = strlen(sep); 
+  int index = 0;
+  char *newerstring = (char*) malloc(length);
+  for(int i = 0; i < length; ++i){
+    newerstring[index] = str[i];
+    index++;
+    if(index != length){
+      for(int k = 0; k < lengthsep; ++k){
+       newerstring[index] = sep[k];
+       index++;
+      }
+    }
+  }
+  printf("%s", newerstring);
+} 
 /**
  * Returns a newly heap-allocated string which contains the contents of a given string with certain
  * leading and trailing characters removed.
@@ -109,7 +157,26 @@ char *cs19_str_join(const char *str, const char *sep);
  * @return a newly heap-allocated copy of `str` with all values in `chars` removed from both ends.
  *         It is the caller's responsibility to free this string.
  */
-char *cs19_str_strip(const char *str, const char *chars);
+char *cs19_str_strip(const char *str, const char *chars){
+  int length = strlen(str);
+  int length_strip = strlen(chars);
+
+  int index = 0;
+  char *strippedstring = (char*) malloc(length+1);
+  for(int i = 0; i < length; ++i){
+    for(int k = 0; k < length_strip; ++k){
+      if(str[i] != chars[k]){
+        strippedstring[index] = str[i];
+        index++;
+      } else{
+        index++;
+      }
+    }
+  }
+  strippedstring[index] = 0;
+  printf("%s" , strippedstring);
+
+}
  
 /**
  * Returns a newly heap-allocated string which contains the contents of a given string with certain
