@@ -27,7 +27,6 @@ size_t cs19_str_count_char(const char *str, char val){  //Done
     }
   }
   printf("%d", counter);
-
 };
 
 
@@ -160,22 +159,37 @@ char *cs19_str_join(const char *str, const char *sep){  //Done
 char *cs19_str_strip(const char *str, const char *chars){
   int length = strlen(str);
   int length_strip = strlen(chars);
-
-  int index = 0;
   char *strippedstring = (char*) malloc(length+1);
-  for(int i = 0; i < length; ++i){
-    for(int k = 0; k < length_strip; ++k){
-      if(str[i] != chars[k]){
-        strippedstring[index] = str[i];
-        index++;
-      } else{
-        index++;
+  int checker = 0;
+  while(str[checker] != '\0'){
+    int should_strip = 0;
+    for (int i = 0; i < length_strip; ++i){
+      if(str[checker] == chars[i]){
+        should_strip = 1;
+        break;
       }
     }
+    if(!should_strip)
+      break;
+      checker++;
   }
-  strippedstring[index] = 0;
-  printf("%s" , strippedstring);
 
+    int end_checker = length - 1;
+    while(end_checker >= 0){
+      int should_strip = 0;
+      for (int k = 0; k < length_strip; ++k){
+        if(str[end_checker] == chars[k]){
+          should_strip = 1;
+          break;
+        }
+      }
+      if(!should_strip)
+        break;
+        end_checker--;
+     }
+  memcpy(strippedstring, str + checker, end_checker - checker +1);
+  strippedstring[end_checker - checker +1] = '\0';
+  printf("%s", strippedstring);
 }
  
 /**
