@@ -55,6 +55,9 @@ size_t cs19_str_count_str(const char *str, const char *substr){ //Needs to work 
       }
     }
   }
+  if(strlen(substr) == 0){
+    counter = length + 1;
+  }
   printf("%d", counter);
 } 
 
@@ -174,19 +177,19 @@ char *cs19_str_strip(const char *str, const char *chars){
       checker++;
   }
 
-    int end_checker = length - 1;
-    while(end_checker >= 0){
-      int should_strip = 0;
-      for (int k = 0; k < length_strip; ++k){
-        if(str[end_checker] == chars[k]){
-          should_strip = 1;
-          break;
-        }
-      }
-      if(!should_strip)
+  int end_checker = length - 1;
+  while(end_checker >= 0){
+    int should_strip = 0;
+    for (int k = 0; k < length_strip; ++k){
+      if(str[end_checker] == chars[k]){
+        should_strip = 1;
         break;
-        end_checker--;
-     }
+      }
+    }
+    if(!should_strip)
+      break;
+      end_checker--;
+    }
   memcpy(strippedstring, str + checker, end_checker - checker +1);
   strippedstring[end_checker - checker +1] = '\0';
   printf("%s", strippedstring);
@@ -207,6 +210,28 @@ char *cs19_str_strip(const char *str, const char *chars){
  *         characters in `to` at the same index. It is the caller's responsibility to
  *         free this string.
  */
-char *cs19_str_translate(const char *str, const char *from, const char *to);
-
+char *cs19_str_translate(const char *str, const char *from, const char *to){
+  int length = strlen(str);
+  int length_from = strlen(from);
+  int length_to = strlen(to);
+  int to_start_index = 0;
+  
+  char *translated = (char*) malloc(length+1);
+  if (translated == NULL) {
+    return NULL;
+  }
+  for(int i = 0; i < length; ++i){
+    for(int k = 0; k < length_from; ++k){
+      if(str[i] != from[k]){
+        translated[i] = str[i];
+      }
+      else if(str[i] == from[k]){
+        translated[i] = to[k];
+        break;
+      }
+    }
+  }
+  translated[length] = '\0';
+  return translated;
+}
 #endif
