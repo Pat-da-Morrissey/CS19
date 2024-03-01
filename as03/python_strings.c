@@ -1,11 +1,7 @@
-#ifndef CS19_PYTHON_STRINGS_H_
-#define CS19_PYTHON_STRINGS_H_
- 
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-
  
 /**
  * Returns the number of occurrences of a given character in a string.
@@ -17,10 +13,10 @@
  * @param val the value to count
  * @return the number of occurrences of `val` in `str`
  */
-size_t cs19_str_count_char(const char *str, char val){  //Done
+size_t cs19_str_count_char(const char *str, char val){
 
-  int length = strlen(str); 
-  int counter = 0;
+  size_t length = strlen(str); 
+  size_t counter = 0;
   for(int i = 0; i < length; ++i){
     if(*(str+i) == val){
       counter++;
@@ -28,7 +24,6 @@ size_t cs19_str_count_char(const char *str, char val){  //Done
   }
   printf("%d", counter);
 };
-
 
 /**
  * Returns the number of non-overlapping occurrences a substring within a string.
@@ -42,11 +37,11 @@ size_t cs19_str_count_char(const char *str, char val){  //Done
  * @param substr the substring to find
  * @return the number of occurrences of `substr` in `str`
  */
-size_t cs19_str_count_str(const char *str, const char *substr){ //Needs to work fig statement
+size_t cs19_str_count_str(const char *str, const char *substr){
 
-  int length = strlen(str); 
-  int counter = 0;
-  int position = 0;
+  size_t length = strlen(str); 
+  size_t counter = 0;
+  size_t position = 0;
   for(int i = 0; i < length; ++i){
     if(*((str+i) + position) == *substr){
       if(*((str+i) + position + 1) == *substr){
@@ -71,7 +66,7 @@ size_t cs19_str_count_str(const char *str, const char *substr){ //Needs to work 
  * @param val the value to find
  * @return the lowest index in `str` where `val` is found, or `-1` if `val` is not found
  */
-int cs19_str_find_char(const char *str, char val){  //Done
+int cs19_str_find_char(const char *str, char val){
   
   int length = strlen(str); 
   int position = -1;
@@ -95,7 +90,7 @@ int cs19_str_find_char(const char *str, char val){  //Done
  * @param substr the substring to find
  * @return the lowest index in `str` where `subtr` is found, or `-1` if `val` is not found
  */
-int cs19_str_find_str(const char *str, const char *substr){ //Done
+int cs19_str_find_str(const char *str, const char *substr){
   char blank[] = "";
   int length = strlen(str); 
   int position = -1;
@@ -130,7 +125,7 @@ int cs19_str_find_str(const char *str, const char *substr){ //Done
  *         with the entirety of `sep` between each character. It is the caller's responsibility to
  *         free this string.
  */
-char *cs19_str_join(const char *str, const char *sep){  //Done
+char *cs19_str_join(const char *str, const char *sep){
   int length = strlen(str) + ((strlen(str) - 1) * strlen(sep));
   int lengthsep = strlen(sep); 
   int index = 0;
@@ -145,6 +140,7 @@ char *cs19_str_join(const char *str, const char *sep){  //Done
       }
     }
   }
+  newerstring[length] = '\0';
   printf("%s", newerstring);
 } 
 /**
@@ -234,4 +230,3 @@ char *cs19_str_translate(const char *str, const char *from, const char *to){
   translated[length] = '\0';
   return translated;
 }
-#endif
