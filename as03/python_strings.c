@@ -22,7 +22,7 @@ size_t cs19_str_count_char(const char *str, char val){
       counter++;
     }
   }
-  printf("%d", counter);
+  return counter;
 };
 
 /**
@@ -53,7 +53,7 @@ size_t cs19_str_count_str(const char *str, const char *substr){
   if(strlen(substr) == 0){
     counter = length + 1;
   }
-  printf("%d", counter);
+  return counter;
 } 
 
 /**
@@ -75,7 +75,7 @@ int cs19_str_find_char(const char *str, char val){
         position++;
     }
   }
-  printf("%d", position);
+  return position;
 }
  
 /**
@@ -108,7 +108,7 @@ int cs19_str_find_str(const char *str, const char *substr){
   if(*substr == *blank){
      position = 0;
    }
-  printf("%d", position);
+  return position;
 }; 
 
 /**
@@ -126,23 +126,28 @@ int cs19_str_find_str(const char *str, const char *substr){
  *         free this string.
  */
 char *cs19_str_join(const char *str, const char *sep){
-  int length = strlen(str) + ((strlen(str) - 1) * strlen(sep));
-  int lengthsep = strlen(sep); 
+  int length_str = strlen(str);
+  int length_sep = strlen(sep); 
+  int length = length_str + (length_str * length_sep);
+  //int length = strlen(str) + strlen(sep) * (strlen(str) - 1);
   int index = 0;
-  char *newerstring = (char*) malloc(length);
+  printf("%d" , length);
+  char *newerstring = (char*) malloc(length+1);
+
   for(int i = 0; i < length; ++i){
     newerstring[index] = str[i];
     index++;
     if(index != length){
-      for(int k = 0; k < lengthsep; ++k){
+      for(int k = 0; k < length_sep; ++k){
        newerstring[index] = sep[k];
        index++;
       }
     }
   }
-  newerstring[length] = '\0';
-  printf("%s", newerstring);
+  newerstring[length + 1] = '\0';
+  return newerstring;
 } 
+
 /**
  * Returns a newly heap-allocated string which contains the contents of a given string with certain
  * leading and trailing characters removed.
@@ -188,7 +193,7 @@ char *cs19_str_strip(const char *str, const char *chars){
     }
   memcpy(strippedstring, str + checker, end_checker - checker +1);
   strippedstring[end_checker - checker +1] = '\0';
-  printf("%s", strippedstring);
+  return strippedstring;
 }
  
 /**
