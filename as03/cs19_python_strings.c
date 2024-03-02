@@ -142,12 +142,10 @@ char *cs19_str_join(const char *str, const char *sep){
   int length_str = strlen(str);
   int length_sep = strlen(sep); 
   int length = length_str + (length_str * length_sep);
-  //int length = strlen(str) + strlen(sep) * (strlen(str) - 1);
   int index = 0;
-  //printf("%d" , length);
   char *newerstring = (char*) malloc(length+1);
 
-  for (int i = 0; i < length; ++i){
+  for (int i = 0; i < length_str; ++i){
     newerstring[index] = str[i];
     index++;
     if (index != length -1){
@@ -157,7 +155,7 @@ char *cs19_str_join(const char *str, const char *sep){
       }
     }
   }
-  newerstring[length + 1] = '\0';
+  newerstring[length] = '\0';
   return newerstring;
 }
 
@@ -181,32 +179,32 @@ char *cs19_str_strip(const char *str, const char *chars){
   while(str[checker] != '\0'){
     int should_strip = 0;
     for (int i = 0; i < length_strip; ++i){
-      if (str[checker] == chars[i]){
+      if(str[checker] == chars[i]){
         should_strip = 1;
         break;
       }
     }
-    if (!should_strip){
+    if(!should_strip)
       break;
       checker++;
-    }
   }
-  // int end_checker = length - 1;
-  // while(end_checker >= 0){
-  //   int should_strip = 0;
-  //   for (int k = 0; k < length_strip; ++k){
-  //     if (str[end_checker] == chars[k]){
-  //       should_strip = 1;
-  //       break;
-  //     }
-  //   }
-  //   if (!should_strip){
-  //     break;
-  //     end_checker--;
-  //   }
-  // }
+    int end_checker = length - 1;
+    while(end_checker >= 0){
+    int should_strip = 0;
+    for (int k = 0; k < length_strip; ++k){
+      if(str[end_checker] == chars[k]){
+        should_strip = 1;
+        break;
+      }
+    }
+    if(!should_strip)
+      break;
+      end_checker--;
+  }
+
   memcpy(strippedstring, str + checker, end_checker - checker +1);
   strippedstring[end_checker - checker +1] = '\0';
+  //printf("%s", strippedstring);
   return strippedstring;
 }
  
