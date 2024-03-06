@@ -4,10 +4,9 @@
 #include "cs19_python_strings.h"
 
 int main(int argc, char *argv[]) {
-  if(argc > 0){
+  if (argc > 0) {
   char *input1 = argv[1];
   char *input2 = argv[2];
-  
   char *input = NULL;
   size_t n = 0;
 
