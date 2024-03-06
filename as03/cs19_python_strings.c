@@ -15,8 +15,7 @@ size_t cs19_str_count_char(const char *str, char val){
   return counter;
 }
 
-/**
-
+/*
  * cs19_str_count_str("aaaaa", "aa") == 2
  */
 size_t cs19_str_count_str(const char *str, const char *substr){
@@ -42,15 +41,8 @@ size_t cs19_str_count_str(const char *str, const char *substr){
   return counter;
 }
 
-/**
- * Returns the lowest index in a string where a given character is found.
- *
+/*
  * cs19_str_find_char("apple", 'p') == 1
- * cs19_str_find_char("banana", 'x') == -1
- *
- * @param str the string to search
- * @param val the value to find
- * @return the lowest index in `str` where `val` is found, or `-1` if `val` is not found
  */
 int cs19_str_find_char(const char *str, char val){
   
@@ -120,7 +112,6 @@ char *cs19_str_join(const char *str, const char *sep){
   newerstring[index] = '\0';
   return newerstring;
 }
-
 /*
  * strcmp(cs19_str_strip("www.example.com", "cmowz."), "example") == 0
  */
@@ -161,10 +152,9 @@ char *cs19_str_strip(const char *str, const char *chars){
 
   memcpy(strippedstring, str + checker, end_checker - checker +1);
   strippedstring[end_checker - checker +1] = '\0';
-  //printf("%s", strippedstring);
   return strippedstring;
 }
-/**
+/*
  * strcmp(cs19_str_translate("happiness", "aeiou", "xxxxx"), "hxppxnxss") == 0
  */
 char *cs19_str_translate(const char *str, const char *from, const char *to){
