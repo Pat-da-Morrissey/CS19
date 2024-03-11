@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
 #define DATA "/srv/datasets/elements"
 
@@ -15,8 +16,7 @@ struct Elements {
 
 };
 
-void load_element_data(struct Elements **data_transfer){  //Extracts the Data from file
-
+void load_element_data(struct Elements **data_transfer, int Element_list){  //Extracts the Data from file
   FILE *periodic_Table = fopen(DATA, "r");
   size_t element_lines = 0;
   char *line_buffer = NULL;
@@ -24,9 +24,9 @@ void load_element_data(struct Elements **data_transfer){  //Extracts the Data fr
   while (getline(&line_buffer, &buffer_size, periodic_Table) != -1){
     ++element_lines;
   }
+  Element_list = element_lines;
   free(line_buffer);
   struct Elements *array = malloc(sizeof(struct Elements) * element_lines);
-
   fseek(periodic_Table, 0, SEEK_SET);
   for(int i = 0; i < element_lines; ++i){
     array[i].Element_Symbol = malloc(element_lines);
@@ -40,34 +40,52 @@ void load_element_data(struct Elements **data_transfer){  //Extracts the Data fr
 }
 
 int main(int argc, char *argv[]){
+  int Element_list = 0;
+  double molar_weight = 0;
   struct Elements *data_transfer;
-  for(int p = 1; p < argc; ++p){
-    printf("%s\n" , argv[p]);
-  }
-  load_element_data(&data_transfer);
+  load_element_data(&data_transfer, Element_list);
 
   for(int i = 1; i < argc; ++i) {  //Converts the input and find its element value 
     int length = strlen(argv[i]);
     int j = 0;
-    // printf("%d\n", length);
+    int element_index = 0;
+    int element_quantity = 0;
+    char quantity;
     char *stripped_input = (char*) malloc(length + 1);
     for(int k = 0; k < length; ++k){  //Strip each input down to just it's element 
       if (argv[i][k] != '_'){
-       stripped_input[j] = argv[i][k];
-       j++;
-      } else{ break; }
+        stripped_input[j] = argv[i][k];
+        j++;
+      } else{
+        for (int q = j + 1; q < length; q++){
+          quantity = argv[i][q];
+          element_quantity += (quantity - '0') * pow(10, (length - (q+1)));
+        }
+        break;
+      }
     }
     stripped_input[j] = '\0';
-    printf("%s\n" , stripped_input);
-    free(stripped_input);
-    for (int l = 0; l < 10; ++l){
-      //printf("%s\n" , data_transfer[l].Element_Symbol);
-      if (stripped_input == data_transfer[l].Element_Symbol){
-       printf("Found Element at %d\n" , l);
-       break;
-     } else { printf("Didn't Match\n");
-       }   
+    if (strlen(stripped_input) == length){
+      element_quantity = 1;
     }
+    printf("%s\n" , stripped_input);
+    for (int l = 0; l < 118; ++l){    //Looks up the element on the data list and find it's weight
+      if (strcmp(stripped_input, data_transfer[l].Element_Symbol) == 0 ){
+        printf("Found Element #%d\n" , l);
+        element_index = l;
+        break;
+      } else { 
+        element_index = -1;
+      }   
+    }
+    if(element_index == -1){
+      printf("Element doens't exit\n");
+      break;
+    }
+    printf("%f %d\n" , data_transfer[element_index].Element_Mass, element_quantity);
+    molar_weight += (data_transfer[element_index].Element_Mass * element_quantity);
+    free(stripped_input);
   }
+  printf("%0.3f\n" , molar_weight);
   return 0;
 }
