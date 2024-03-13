@@ -8,33 +8,24 @@
 
 struct Elements {
   int Element_number;
-  char *Element_Symbol;
+  char Element_Symbol[2];
   double Element_Mass;
-  char *Element_Name;
+  char Element_Name[24];
   int Element_Location_1;
   int Element_Location_2;
 };
 void load_element_data(struct Elements **data_transfer, int *Element_list) {
   FILE *Periodic_Table = fopen(DATA, "r");
-  size_t element_lines = 0;
-  char *line_buffer = NULL;
-  size_t buffer_size;
-  while (getline(&line_buffer, &buffer_size, Periodic_Table) != -1) {
-    ++element_lines;
-  }
-  *Element_list = element_lines;
-  free(line_buffer);
-  struct Elements *array = malloc(sizeof(struct Elements) * element_lines);
-  fseek(Periodic_Table, 0, SEEK_SET);
-  for (size_t i = 0; i < element_lines; ++i) {
-    array[i].Element_Symbol = malloc(element_lines);
-    array[i].Element_Name = malloc(element_lines);
+  size_t element_lines = 118;
+  struct Elements *array = malloc(sizeof(struct Elements) * 118);
+  for (int i = 0; i < 118; ++i) {
     fscanf(Periodic_Table, "%d\t%s\t%s\t%le\t%d\t%d\n", &array[i].Element_number,
     array[i].Element_Symbol, array[i].Element_Name, &array[i].Element_Mass,
-     &array[i].Element_Location_1, &array[i].Element_Location_2);
+    &array[i].Element_Location_1, &array[i].Element_Location_2);
   }
-  fclose(Periodic_Table);
   *data_transfer = array;
+  *Element_list = element_lines;
+  fclose(Periodic_Table);
 }
 
 int main(int argc, char *argv[]) {
@@ -75,16 +66,21 @@ int main(int argc, char *argv[]) {
     }
     if (element_index == -1) {
       printf("Element doens't exit\n");
-      break;
     }
     molar_weight += (data_transfer[element_index].Element_Mass * element_quantity);
     free(stripped_input);
   }
   printf("%0.3f\n" , molar_weight);
-  for (int i = 0; i < Element_list; ++i) {
-    free(data_transfer[i].Element_Symbol);
-    free(data_transfer[i].Element_Name);
-  }
   free(data_transfer);
+
+  FILE *Periodic_Table = fopen("molar_masses.txt", "a");
+  for (int z = 1; z < argc; ++z) {
+    fprintf(Periodic_Table, "%s" , argv[z]);
+    if (z != argc-1) {
+      fprintf(Periodic_Table , " ");
+    }
+  }
+  fprintf(Periodic_Table, "\t%0.3f\n" , molar_weight);
+  fclose(Periodic_Table);
   return 0;
 }
