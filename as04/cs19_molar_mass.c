@@ -22,6 +22,9 @@ void load_element_data(struct Elements **data_transfer, int *Element_list) {
     fscanf(Periodic_Table, "%d\t%s\t%s\t%le\t%d\t%d\n", &array[i].Element_number,
     array[i].Element_Symbol, array[i].Element_Name, &array[i].Element_Mass,
     &array[i].Element_Location_1, &array[i].Element_Location_2);
+    printf("%d\t%s\t%s\t%le\t%d\t%d\n", array[i].Element_number,
+    array[i].Element_Symbol, array[i].Element_Name, array[i].Element_Mass,
+    array[i].Element_Location_1, array[i].Element_Location_2);
   }
   *data_transfer = array;
   *Element_list = element_lines;
