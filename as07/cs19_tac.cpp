@@ -7,25 +7,22 @@
 int main(int argc, char *argv[]) {
   std::string line;
   std::vector<std::string> TAC;
-  std::ifstream file_included(argv[1]);
-
-
-  for (int i = 1; i < argc; ++i) {
-    std::ifstream file_included(argv[1]);
+  for (int i = 1; i < argc; i++) {
+    std::ifstream file_included(argv[i]);
     while (getline(file_included, line)) {
       TAC.push_back(line);
     }
-    for (int i = TAC.size() - 1; i >= 0; --i) {
-      std::cout << TAC[i] << '\n';
+    for (int k = TAC.size() - 1; k >= 0; --k) {
+      std::cout << TAC[k] << '\n';
     }
+    TAC = {}; // Question why did this work
+
   }
-  if (!file_included) { // Not using a file
-    while (getline(std::cin, line)) {
-      TAC.push_back(line);
-    }
-    for (int i = TAC.size() - 1; i >= 0; --i) {
-      std::cout << TAC[i] << '\n';
-    }
+  while (getline(std::cin, line)) {
+    TAC.push_back(line);
+  }
+  for (int l = TAC.size() - 1; l >= 0; --l) {
+    std::cout << TAC[l] << '\n';
   }
   return 0;
 }
