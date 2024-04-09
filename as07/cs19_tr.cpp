@@ -8,7 +8,7 @@ int main(int argc, char *argv[]) {
   std::string from = argv[1];
   std::string to = argv[2];
   std::string line;
-  if (strcmp(argv[1], "-d") == 0) { // -d mode
+  if (strcmp(argv[1], "-d") == 0) {  // -d mode
     to = {};
     from = argv[2];
     for (int j = 0; j < to.size(); ++j) {
@@ -16,13 +16,13 @@ int main(int argc, char *argv[]) {
     }
   }
   for (int b = 0; b < argc; ++b) {
-    if (strcmp(argv[b], "-c") == 0) { // -c mode
-      //std::string compliment = argv[b + 1];
-      //to = argv[b + 2];
+    if (strcmp(argv[b], "-c") == 0) {  // -c mode
+      // std::string compliment = argv[b + 1];
+      // to = argv[b + 2];
       std::string compliment = "abcdefghijklmnopqrstuvwxyz";
       to = "_";
       std::cout << compliment << " " << to << std::endl;
-      while (getline(std::cin, line)) { // translate
+      while (getline(std::cin, line)) {  // translate
         int length = line.size();
         int length_comp = compliment.size();
 

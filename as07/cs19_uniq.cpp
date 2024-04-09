@@ -36,11 +36,11 @@ int main(int argc, char *argv[]) {
     std::cout << uniq[index] << std::endl;
   }
   if (index > 1) {  // special case for the last statment
-    if (counter > 1) {
+    if (count_mode) {
       std::cout << "   " << counter << " ";
       std::cout << uniq[index] << std::endl;
     } else if (counter < 2) {
-      std::cout << uniq[index] << std::endl;
+    std::cout << uniq[index] << std::endl;
     }
   }
   return 0;
