@@ -1,5 +1,8 @@
 CPP = g++
 
+cs19_coreutils: cs19_tac cs19_uniq cs19_tr
+
+
 cs19_tac: cs19_tac.o
 	$(CPP) -o cs19_tac cs19_tac.o
 

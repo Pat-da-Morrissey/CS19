@@ -11,18 +11,18 @@ int main(int argc, char *argv[]) {
   bool count_mode = false;
   std::string line;
   std::vector<std::string> uniq;
-  if (argc > 1 && strcmp(argv[1], "-c") == 0) { // -c mode checker
+  if (argc > 1 && strcmp(argv[1], "-c") == 0) {  // -c mode checker
     count_mode = true;
   }
   while (getline(std::cin, line)) {
-    if (!notStart) { //  for the first statment only
+    if (!notStart) {  // for the first statment only
       uniq.push_back(line);
       notStart = true;
-    } else if (uniq[index] == line && notStart) { // -c mode repeats
+    } else if (uniq[index] == line && notStart) {  // -c mode repeats
       if (count_mode) {
         counter++;
       }
-    } else if (uniq[index] != line && notStart) { //  the main heart of the code
+    } else if (uniq[index] != line && notStart) {  //  the main heart of the code
       uniq.push_back(line);
       index++;
       if (count_mode) {
@@ -32,14 +32,14 @@ int main(int argc, char *argv[]) {
       counter = 1;
     }
   }
-  if (index < 1){  // special case if theirs one statement
+  if (index < 1) {  // special case if theirs one statement
     std::cout << uniq[index] << std::endl;
   }
-  if (index > 1) { // special case for the last statment
+  if (index > 1) {  // special case for the last statment
     if (counter > 1) {
       std::cout << "   " << counter << " ";
       std::cout << uniq[index] << std::endl;
-    } else if (counter < 2){
+    } else if (counter < 2) {
       std::cout << uniq[index] << std::endl;
     }
   }
