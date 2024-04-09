@@ -39,7 +39,7 @@ int main(int argc, char *argv[]) {
     if (count_mode) {
       std::cout << "   " << counter << " ";
       std::cout << uniq[index] << std::endl;
-    } else if (counter < 2) {
+    } else if (!count_mode) {
     std::cout << uniq[index] << std::endl;
     }
   }
