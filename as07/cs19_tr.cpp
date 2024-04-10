@@ -20,7 +20,7 @@ int main(int argc, char *argv[]) {
   //   }
   //  }
   for (int b = 0; b < argc; ++b) {
-    if (strcmp(argv[b], "-c") == 0) { // -c mode
+    if (strcmp(argv[b], "-c") == 0) {  // -c mode
       c_mode = true;
       std::string compliment;
       from = argv[b + 1];
@@ -33,7 +33,7 @@ int main(int argc, char *argv[]) {
       from = compliment;
     }
   }
-  while (std::cin.read(letter, 1)) { // translate
+  while (std::cin.read(letter, 1)) {  // translate
     input.push_back(letter);
     length = input.size();
     int length_from = from.size();
@@ -45,7 +45,7 @@ int main(int argc, char *argv[]) {
         } else if (input[i][0] == from[k]) {
           if (!c_mode) {
             input[i] = to[k];
-          } else if (c_mode) { // -c mode
+          } else if (c_mode) {  // -c mode
             input[i] = to[k];
           }
           break;

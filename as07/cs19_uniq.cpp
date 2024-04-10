@@ -1,10 +1,9 @@
 #include <algorithm>
+#include <iomanip>
 #include <iostream>
 #include <string.h>
 #include <string>
 #include <vector>
-#include <iomanip>
-
 
 int main(int argc, char *argv[]) {
   int index = 0;
@@ -24,7 +23,7 @@ int main(int argc, char *argv[]) {
       if (count_mode) {
         counter++;
       }
-    } else if (uniq[index] != line && notStart) {  //  the main heart of the code
+    } else if (uniq[index] != line && notStart) {  // the main heart of the code
       uniq.push_back(line);
       index++;
       if (count_mode) {
@@ -35,10 +34,10 @@ int main(int argc, char *argv[]) {
     }
   }
   if (index < 1) {  // special case if theirs one statement
-    if(count_mode){
+    if (count_mode) {
       std::cout << std::setw(7) << counter << " ";
     }
-      std::cout << uniq[index] << std::endl;
+    std::cout << uniq[index] << std::endl;
   }
   if (index > 1) {  // special case for the last statment
     if (count_mode) {
