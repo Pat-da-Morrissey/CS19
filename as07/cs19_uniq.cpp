@@ -19,9 +19,6 @@ int main(int argc, char *argv[]) {
   while (getline(std::cin, line)) {
     if (!notStart) {  // for the first statment only
       uniq.push_back(line);
-      if (!count_mode){
-        std::cout << uniq[index] << std::endl;
-      }
       notStart = true;
     } else if (uniq[index] == line && notStart) {  // -c mode repeats
       if (count_mode) {
@@ -37,16 +34,17 @@ int main(int argc, char *argv[]) {
       counter = 1;
     }
   }
-  // if (index < 1) {  // special case if theirs one statement
-  //   std::cout << uniq[index] << std::endl;
-  // }
+  if (index < 1) {  // special case if theirs one statement
+    if(count_mode){
+      std::cout << std::setw(7) << counter << " ";
+    }
+      std::cout << uniq[index] << std::endl;
+  }
   if (index > 1) {  // special case for the last statment
     if (count_mode) {
       std::cout << std::setw(7) << counter << " ";
-      std::cout << uniq[index] << std::endl;
-    } else if (!count_mode) {
-    std::cout << uniq[index] << std::endl;
     }
+    std::cout << uniq[index] << std::endl;
   }
   return 0;
 }
