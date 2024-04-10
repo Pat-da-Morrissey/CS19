@@ -19,7 +19,7 @@ int main(int argc, char *argv[]) {
   while (getline(std::cin, line)) {
     if (!notStart) {  // for the first statment only
       uniq.push_back(line);
-      if(!count_mode){
+      if (!count_mode){
         std::cout << uniq[index] << std::endl;
       }
       notStart = true;
