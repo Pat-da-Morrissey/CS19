@@ -19,7 +19,7 @@ int main(int argc, char *argv[]) {
       TAC = {};
     }
     if (strcmp(argv[i], "-") == 0) {
-      while (getline(std::cin, line)) {  // stdin
+      while (getline(std::cin, line)) {  // stdin with the "-" command
         TAC.push_back(line);
       }
       for (int l = TAC.size() - 1; l >= 0; --l) {
