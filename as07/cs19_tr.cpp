@@ -63,8 +63,8 @@ int main(int argc, char *argv[]) {
       }
     }
   }
-  int text_length = length;
-  for (int p = 0; p < text_length; ++p) {  // print statments
+  length = input.size();
+  for (int p = 0; p < length; ++p) {  // print statments
     if (c_mode && !d_mode) {         // c_mode only
       std::cout << input[p];
     } else if (input[p] != to[0] && d_mode) {  // d_mode but can allow c_mode
