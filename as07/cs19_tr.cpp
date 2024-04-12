@@ -13,14 +13,14 @@ int main(int argc, char *argv[]) {
   bool c_mode = false;
   bool d_mode = false;
   for (int b = 0; b < argc; ++b) {
-    if (strcmp(argv[b], "-d") == 0) { // -d mode checker
+    if (strcmp(argv[b], "-d") == 0) {  // -d mode checker
       d_mode = true;
       if (!c_mode) {
         from = argv[b + 1];
         to = argv[b];
       }
     }
-    if (strcmp(argv[b], "-c") == 0) { // -c mode
+    if (strcmp(argv[b], "-c") == 0) {  // -c mode
       c_mode = true;
       std::string compliment;
       from = argv[b + 1];
@@ -43,7 +43,7 @@ int main(int argc, char *argv[]) {
   // std::cout << "to = " << to << std::endl;
   // std::cout << "from = " << from << std::endl;
 
-  while (std::cin.read(&letter, 1)) { // translate
+  while (std::cin.read(&letter, 1)) {  // translate
     input.push_back(letter);
     length = input.size();
     int length_from = from.size();
@@ -55,7 +55,7 @@ int main(int argc, char *argv[]) {
         } else if (input[i] == from[k]) {
           if (!c_mode) {
             input[i] = to[k];
-          } else if (c_mode) { // -c mode
+          } else if (c_mode) {  // -c mode
             input[i] = to[0];
             break;
           }
@@ -63,12 +63,13 @@ int main(int argc, char *argv[]) {
       }
     }
   }
-  for (int p = 0; p < length; ++p) { // print statments
+  int text_length = length;
+  for (int p = 0; p < text_length; ++p) {  // print statments
     if (c_mode && !d_mode) {         // c_mode only
       std::cout << input[p];
-    } else if (input[p] != to[0] && d_mode) { // d_mode but can allow c_mode
+    } else if (input[p] != to[0] && d_mode) {  // d_mode but can allow c_mode
       std::cout << input[p];
-    } else if (!c_mode && !d_mode) { // normal mode
+    } else if (!c_mode && !d_mode) {  // normal mode
       std::cout << input[p];
     }
   }
