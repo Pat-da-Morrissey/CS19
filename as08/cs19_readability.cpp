@@ -93,7 +93,7 @@ int count_Sentences(std::string word, int word_size) {
 int Diff_Counter(std::string &word, std::vector<std::string> Diff_List) {
   double diff_words = 0;
   std::transform(word.begin(), word.end(),
-                 word.begin(), // convert everything into lowercase
+                 word.begin(),  // convert everything into lowercase
                  [](char c) { return std::tolower(c); });
   auto it = std::find(Diff_List.begin(), Diff_List.end(), word);
   if (it != Diff_List.end()) {
@@ -102,20 +102,22 @@ int Diff_Counter(std::string &word, std::vector<std::string> Diff_List) {
   return diff_words;
 }
 
-std::string Exact_Word(std::string word) { // find characters
+std::string Exact_Word(std::string word) {  // find characters
   std::string characters =
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-'";
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-\'";
   std::string new_word;
   for (char &ch : word) {
     if (characters.find(ch) != std::string::npos) {
       new_word += ch;
     }
   }
-  if (new_word.back() == '\'') {
-    new_word.erase(new_word.size() - 1, 1);
-  }
-  if (new_word.front() == '\'') {
-    new_word.erase(0, 1);
+  for (int i = 0; i < new_word.size(); ++i){
+    if (new_word.back() == '\'' || new_word.back() == '-') {
+      new_word.erase(new_word.size() - 1, 1);
+    }
+    if (new_word.front() == '\'' || new_word.front() == '-') {
+      new_word.erase(0, 1);
+    }
   }
   return new_word;
 }
@@ -124,13 +126,12 @@ int main(int argc, char *argv[]) {
   std::ifstream Diff_File(Diff_Words);
   std::vector<std::string> Diff_List;
   std::string easy_words;
-  while (getline(Diff_File, easy_words)) { // Finds the Difficults from File
+  while (getline(Diff_File, easy_words)) {  // Finds the Difficults from File
     std::transform(easy_words.begin(), easy_words.end(), easy_words.begin(),
                    [](char c) { return std::tolower(c); });
     Diff_List.push_back(easy_words);
   }
   std::unordered_map<std::string, int> Syllable_List;
-
   std::ifstream Syllables_File(Syllables_Words);
   std::string syllable_word;
   while (getline(Syllables_File, syllable_word)) {
@@ -147,7 +148,7 @@ int main(int argc, char *argv[]) {
     std::transform(new_syllable_word.begin(), new_syllable_word.end(),
                    new_syllable_word.begin(),
                    [](char l) { return std::tolower(l); });
-    auto it = Syllable_List.find(new_syllable_word); // greater syllable checker
+    auto it = Syllable_List.find(new_syllable_word);  // greater syllable checker
     if (it != Syllable_List.end()) {
       if (syllables > Syllable_List[new_syllable_word]) {
         Syllable_List[new_syllable_word] = syllables;
@@ -156,21 +157,21 @@ int main(int argc, char *argv[]) {
       Syllable_List[new_syllable_word] = syllables;
     }
   }
-  bool ari, cli, dcrs, fkgl, gfi, smog, v = false;
-  std::vector<std::string> words_list;
+  bool v = false;
   std::string word;
   double total_words = 0, total_sentences = 0, total_characters = 0,
          total_easy = 0, total_syllables = 0, total_complex_words = 0;
 
   while (std::cin >> word) {
     int word_size = word.size();
-    words_list.push_back(word);
-    ++total_words;
     total_sentences += count_Sentences(word, word_size);
     std::string new_word = Exact_Word(word);
-    total_characters += new_word.size();             // total characters
-    total_easy += Diff_Counter(new_word, Diff_List); // diffuclt word finder
-    auto it = Syllable_List.find(new_word);          // syllable finder
+    if (!new_word.empty()){  // total words and characters
+      ++total_words;
+      total_characters += new_word.size();
+    }
+    total_easy += Diff_Counter(new_word, Diff_List);  // diffuclt word finder
+    auto it = Syllable_List.find(new_word);           // syllable finder
     if (it != Syllable_List.end()) {
       total_syllables += Syllable_List[new_word];
       if (it->second >= 3) {
@@ -191,24 +192,23 @@ int main(int argc, char *argv[]) {
   }
   for (int k = 0; k < argc; ++k) {
     if (strcmp(argv[k], "ari") == 0) {
-      double ari = ari_calc(total_words, total_sentences, total_characters, v);
+      ari_calc(total_words, total_sentences, total_characters, v);
     }
     if (strcmp(argv[k], "cli") == 0) {
-      double cli = cli_calc(total_words, total_sentences, total_characters, v);
+      cli_calc(total_words, total_sentences, total_characters, v);
     }
     if (strcmp(argv[k], "dcrs") == 0) {
       double total_difficult = total_words - total_easy;
-      double dcrs = dcrs_calc(total_words, total_sentences, total_difficult, v);
+      dcrs_calc(total_words, total_sentences, total_difficult, v);
     }
     if (strcmp(argv[k], "fkgl") == 0) {
-      double fkgl = fkgl_calc(total_words, total_sentences, total_syllables, v);
+      fkgl_calc(total_words, total_sentences, total_syllables, v);
     }
     if (strcmp(argv[k], "gfi") == 0) {
-      double gfi =
-          gfi_calc(total_words, total_sentences, total_complex_words, v);
+      gfi_calc(total_words, total_sentences, total_complex_words, v);
     }
     if (strcmp(argv[k], "smog") == 0) {
-      double smog = smog_calc(total_sentences, total_complex_words, v);
+      smog_calc(total_sentences, total_complex_words, v);
     }
   }
   return 0;
