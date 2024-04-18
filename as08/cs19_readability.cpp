@@ -79,13 +79,11 @@ int count_Sentences(std::string word, int word_size) {
   int counter = 0;
   if (word[word_size - 1] == '.' || word[word_size - 1] == '?' ||
       word[word_size - 1] == '!') {
-    if (word[word_size - 2] != '.') {
-      counter++;
-    }
+    counter++;
   }
   if (word[word_size - 2] == '.' || word[word_size - 2] == '?' ||
       word[word_size - 2] == '!') {
-    if (word[word_size - 1] != '"') {
+    if (word[word_size - 1] == '"' || word[word_size - 1] == '\'') {
       counter++;
     }
   }
@@ -124,26 +122,45 @@ std::string Exact_Word(std::string word) { // find characters
 
 int main(int argc, char *argv[]) {
   std::ifstream Diff_File(Diff_Words);
-  std::ifstream Syllables_File(Syllables_Words);
   std::vector<std::string> Diff_List;
-  std::unordered_map<std::string, int> Syllable_List;
   std::string easy_words;
-  std::string syllable_word;
-  int syllables = 0;
   while (getline(Diff_File, easy_words)) { // Finds the Difficults from File
     std::transform(easy_words.begin(), easy_words.end(), easy_words.begin(),
                    [](char c) { return std::tolower(c); });
     Diff_List.push_back(easy_words);
   }
-  while (getline(Syllables_File, syllable_word)) {
-    Syllable_List.
-  }
+  std::unordered_map<std::string, int> Syllable_List;
 
+  std::ifstream Syllables_File(Syllables_Words);
+  std::string syllable_word;
+  while (getline(Syllables_File, syllable_word)) {
+    int syllables = 0;
+    std::string new_syllable_word;
+    for (char c : syllable_word) {
+      if (c == ';') {
+        syllables++;
+      } else {
+        new_syllable_word += c;
+      }
+    }
+    syllables++;
+    std::transform(new_syllable_word.begin(), new_syllable_word.end(),
+                   new_syllable_word.begin(),
+                   [](char l) { return std::tolower(l); });
+    auto it = Syllable_List.find(new_syllable_word); // greater syllable checker
+    if (it != Syllable_List.end()) {
+      if (syllables > Syllable_List[new_syllable_word]) {
+        Syllable_List[new_syllable_word] = syllables;
+      }
+    } else {
+      Syllable_List[new_syllable_word] = syllables;
+    }
+  }
   bool ari, cli, dcrs, fkgl, gfi, smog, v = false;
   std::vector<std::string> words_list;
   std::string word;
-  double total_words, total_sentences, total_characters, total_easy,
-      total_syllables, total_complex_words = 0;
+  double total_words = 0, total_sentences = 0, total_characters = 0,
+         total_easy = 0, total_syllables = 0, total_complex_words = 0;
 
   while (std::cin >> word) {
     int word_size = word.size();
@@ -151,8 +168,21 @@ int main(int argc, char *argv[]) {
     ++total_words;
     total_sentences += count_Sentences(word, word_size);
     std::string new_word = Exact_Word(word);
-    total_characters += new_word.size();
-    total_easy += Diff_Counter(new_word, Diff_List);
+    total_characters += new_word.size();             // total characters
+    total_easy += Diff_Counter(new_word, Diff_List); // diffuclt word finder
+    auto it = Syllable_List.find(new_word);          // syllable finder
+    if (it != Syllable_List.end()) {
+      total_syllables += Syllable_List[new_word];
+      if (it->second >= 3) {
+        total_complex_words++;
+      }
+    } else if (it == Syllable_List.end()) {
+      double math_syll = ceil(new_word.size() / 5.0);
+      total_syllables += math_syll;
+      if (math_syll >= 3) {
+        total_complex_words++;
+      }
+    }
   }
   for (int i = 0; i < argc; ++i) {
     if (strcmp(argv[i], "-v") == 0) {
