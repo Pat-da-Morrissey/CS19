@@ -175,11 +175,11 @@ int main(int argc, char *argv[]) {
       auto it =
           Syllable_List.find(new_syllable_word);  // greater syllable checker
       if (it != Syllable_List.end()) {
-        if (syllables > Syllable_List[new_syllable_word]) {
+        if (syllables >= Syllable_List[new_syllable_word]) {
           Syllable_List[new_syllable_word] = syllables;
         }
-      } else {
-        Syllable_List[new_syllable_word] = syllables;
+      } else {  
+        Syllable_List[new_syllable_word] = syllables;  //makes a new index
       }
     }
   }
@@ -195,9 +195,7 @@ int main(int argc, char *argv[]) {
       ++total_words;
       total_characters += new_word.size();
     }
-    if (dcrs) {
-      total_easy += Diff_Counter(new_word, Diff_List);  // diffuclt word finder
-    }
+    total_easy += Diff_Counter(new_word, Diff_List);  // diffuclt word finder
     if (fkgl || gfi || smog) {
       auto it = Syllable_List.find(new_word);  // syllable finder
       if (it != Syllable_List.end()) {
