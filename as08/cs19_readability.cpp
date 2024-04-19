@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string.h>
 #include <string>
+#include <unordered_set>
 #include <unordered_map>
 #include <vector>
 
@@ -90,12 +91,12 @@ int count_Sentences(std::string &word) {
   return counter;
 }
 
-int Diff_Counter(std::string &word, std::vector<std::string> &Diff_List) {
+int Diff_Counter(std::string &word, std::unordered_set<std::string> &Diff_List) {
   double diff_words = 0;
   std::transform(word.begin(), word.end(),
                  word.begin(),  // convert everything into lowercase
                  [](char c) { return std::tolower(c); });
-  auto it = std::find(Diff_List.begin(), Diff_List.end(), word);
+  auto it = Diff_List.find(word);
   if (it != Diff_List.end()) {
     diff_words++;
   }
@@ -146,13 +147,13 @@ int main(int argc, char *argv[]) {
     }
   }
   std::ifstream Diff_File(Diff_Words);
-  std::vector<std::string> Diff_List;
+  std::unordered_set<std::string> Diff_List;
   std::string easy_words;
   if (dcrs) {
     while (getline(Diff_File, easy_words)) {  // Finds the Difficults from File
       std::transform(easy_words.begin(), easy_words.end(), easy_words.begin(),
                      [](char c) { return std::tolower(c); });
-      Diff_List.push_back(easy_words);
+      Diff_List.insert(easy_words);
     }
   }
   std::unordered_map<std::string, int> Syllable_List;
@@ -179,8 +180,8 @@ int main(int argc, char *argv[]) {
         if (syllables >= Syllable_List[new_syllable_word]) {
           Syllable_List[new_syllable_word] = syllables;
         }
-      } else {  
-        Syllable_List[new_syllable_word] = syllables;  //makes a new index
+      } else {
+        Syllable_List[new_syllable_word] = syllables;  // makes a new index
       }
     }
   }
