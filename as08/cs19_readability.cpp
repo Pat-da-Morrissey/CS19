@@ -33,7 +33,7 @@ double cli_calc(double words, double sentences, double characters, bool v) {
   return cli;
 }
 
-double dcrs_calc(double words, double sentences, double difficult, bool v) {
+double dcrs_calc(double &words, double &sentences, double &difficult, bool &v) {
   double dcrs =
       (0.1579 * 100 * (difficult / words)) + (0.0496 * (words / sentences));
   if (v) {
@@ -74,8 +74,9 @@ double smog_calc(double sentences, double complex_words, bool v) {
   return smog;
 }
 
-int count_Sentences(std::string word, int word_size) {
+int count_Sentences(std::string &word) {
   int counter = 0;
+  int word_size = word.size();
   if (word[word_size - 1] == '.' || word[word_size - 1] == '?' ||
       word[word_size - 1] == '!') {
     counter++;
@@ -89,7 +90,7 @@ int count_Sentences(std::string word, int word_size) {
   return counter;
 }
 
-int Diff_Counter(std::string &word, std::vector<std::string> Diff_List) {
+int Diff_Counter(std::string &word, std::vector<std::string> &Diff_List) {
   double diff_words = 0;
   std::transform(word.begin(), word.end(),
                  word.begin(),  // convert everything into lowercase
@@ -101,7 +102,7 @@ int Diff_Counter(std::string &word, std::vector<std::string> Diff_List) {
   return diff_words;
 }
 
-std::string Exact_Word(std::string word) {  // find characters
+std::string Exact_Word(std::string &word) {  // find characters
   std::string characters =
       "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-\'";
   std::string new_word;
@@ -188,8 +189,7 @@ int main(int argc, char *argv[]) {
          total_easy = 0, total_syllables = 0, total_complex_words = 0;
 
   while (std::cin >> word) {
-    int word_size = word.size();
-    total_sentences += count_Sentences(word, word_size);
+    total_sentences += count_Sentences(word);
     std::string new_word = Exact_Word(word);
     if (!new_word.empty()) {  // total words and characters
       ++total_words;
