@@ -31,7 +31,6 @@ int main(int argc, char *argv[]) {
         from = argv[3];
         to = argv[2];
       }
-      // std::cout << "this is from = " << from << std::endl;
       for (char c = 1; c < 127; ++c) {
         if (from.find(c) == std::string::npos) {
           compliment += c;
@@ -40,8 +39,6 @@ int main(int argc, char *argv[]) {
       from = compliment;
     }
   }
-  // std::cout << "to = " << to << std::endl;
-  // std::cout << "from = " << from << std::endl;
 
   while (std::cin.read(&letter, 1)) {  // translate
     input.push_back(letter);

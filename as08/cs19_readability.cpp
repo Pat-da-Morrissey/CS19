@@ -84,9 +84,12 @@ int count_Sentences(std::string &word) {
   }
   if (word[word_size - 2] == '.' || word[word_size - 2] == '?' ||
       word[word_size - 2] == '!') {
-    if (word[word_size - 1] == '"' || word[word_size - 1] == '\'') {
+    if (word[word_size - 1] == '\"' || word[word_size - 1] == '\'') {
       counter++;
     }
+  }
+  if(word == "." || word == "!" || word == "?"){
+    counter++;
   }
   return counter;
 }
