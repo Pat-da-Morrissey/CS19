@@ -7,9 +7,7 @@
 
 namespace cs19 {
 class Integer {
-
-public:
-
+ public:
   Integer();
   Integer(std::string number);
   operator std::string() const { return default_input; }
@@ -22,8 +20,7 @@ public:
   Integer operator+(const Integer &that) const;
   friend std::ostream &operator<<(std::ostream &stream, const Integer &that);
 
-private:
-
+ private:
   std::string accepted_num = "0123456789";
   std::string number;
   std::string number_index;
