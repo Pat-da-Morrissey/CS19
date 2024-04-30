@@ -8,7 +8,6 @@ namespace cs19 {
 
 Integer::Integer() {
   number = "0";
-  number_index;
 }
 
 Integer::Integer(std::string number) {
@@ -61,12 +60,6 @@ bool Integer::operator==(const Integer &that) const {
 
 bool Integer::operator!=(const Integer &that) const {
   return (this->number_index != that.number_index);
-}
-
-Integer Integer::operator=(const Integer &that) {
-  default_input = that.default_input;
-  number_index = that.number_index;
-  return *this;
 }
 
 Integer Integer::operator+(const Integer &that) const {
