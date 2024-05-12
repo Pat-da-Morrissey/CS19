@@ -87,11 +87,11 @@ public:
   void resize(std::size_t re_size) {
     std::size_t newsize = size_ - re_size;
     if (re_size < size_) {
-      for (int i = 0; i < newsize; ++i) {
+      for (size_t i = 0; i < newsize; ++i) {
         pop_back();
       }
     } else {
-      for (int k = 0; k < -newsize; ++k) {
+      for (size_t k = 0; k < -newsize; ++k) {
         Node *new_node = new Node{};
         this->tail_->next = new_node;
         new_node->prev = this->tail_;
@@ -103,7 +103,7 @@ public:
   void resize(std::size_t re_size, const T &val) {
     std::size_t newsize = size_ - re_size;
     if (re_size < size_) {
-      for (int i = 0; i < newsize; ++i) {
+      for (size_t i = 0; i < newsize; ++i) {
         pop_back();
       }
     } else {
@@ -165,8 +165,7 @@ public:
       pop_front();
     }
   }
-  LinkedList &
-  operator=(const LinkedList &list) {
+  LinkedList &operator=(const LinkedList &list) {
     this->clear();
     for (Node *cur = list.head_; cur; cur = cur->next) {
       push_back(cur->data);
