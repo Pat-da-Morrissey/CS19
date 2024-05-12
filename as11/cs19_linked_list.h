@@ -105,7 +105,6 @@ public:
     if (re_size < size_) {
       for (int i = 0; i < newsize; ++i) {
         pop_back();
-        std::cout << size_ << std::endl;
       }
     } else {
       for (std::size_t i = 0; i < newsize; ++i) {
