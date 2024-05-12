@@ -60,7 +60,7 @@ public:
     if (size_ == 1) {
       delete head_;
       this->head_ = this->tail_ = nullptr;
-      --size_;
+      --this->size_;
     }
     if (size_ > 1) {
       Node *fin_delet = this->head_;
@@ -74,7 +74,7 @@ public:
     if (size_ == 1) {
       delete head_;
       this->head_ = this->tail_ = nullptr;
-      --size_;
+      --this->size_;
     }
     if (size_ > 1) {
       Node *fin_delet = this->tail_;
@@ -165,13 +165,14 @@ public:
       pop_front();
     }
   }
-  LinkedList &operator=(const LinkedList &list) {
-    this->clear();
-    for (Node *cur = list.head_; cur; cur = cur->next) {
-      push_back(cur->data);
-    }
-    return *this;
-  }
+  // LinkedList &operator=(const LinkedList &list) {
+  //   std::cout << "hi";
+  //   // this->clear();
+  //   // for (Node *cur = list.head_; cur; cur = cur->next) {
+  //   //   push_back(cur->data);
+  //   // }
+  //   return *this;
+  // }
   bool operator==(const LinkedList &another) const {
     return (this == &another);
   }
