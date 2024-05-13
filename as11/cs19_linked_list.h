@@ -121,7 +121,7 @@ public:
   void remove(const T &val) {
     for (Node *cur = this->head_; cur; cur = cur->next) {
       if (val == cur->data) {
-        if (cur == this->tail_) {  // special case for the tail statment
+        if (cur == this->tail_) { // special case for the tail statment
           pop_back();
           break;
         } else {
@@ -141,7 +141,7 @@ public:
   void unique() {
     for (Node *cur = this->head_->next; cur; cur = cur->next) {
       if (cur->data == cur->prev->data) {
-        if (cur == this->tail_) {  // special case for the tail statment
+        if (cur == this->tail_) { // special case for the tail statment
           pop_back();
           break;
         } else {
@@ -165,19 +165,29 @@ public:
       pop_front();
     }
   }
-  // LinkedList &operator=(const LinkedList &list) {
-  //   std::cout << "hi";
-  //   // this->clear();
-  //   // for (Node *cur = list.head_; cur; cur = cur->next) {
-  //   //   push_back(cur->data);
-  //   // }
-  //   return *this;
-  // }
+  LinkedList &operator=(std::initializer_list< T > list) {
+    this->clear();
+    for (Node *cur = list.head_; cur; cur = cur->next) {
+      push_back(cur->data);
+    }
+    return *this;
+  }
   bool operator==(const LinkedList &another) const {
-    return (this == &another);
+    if (this->size_ != another.size()) {
+      return false;
+    } else {
+      Node *that_cur = another.head_;
+      for (Node *this_cur = this->head_; this_cur; this_cur = this_cur->next) {
+        if(this_cur->data != that_cur->data){
+          return false;
+        }
+        that_cur = that_cur->next;
+      }
+    }
+    return true;
   }
   bool operator!=(const LinkedList &another) const {
-    return (this != &another);
+    return !(this == &another);
   }
   friend std::ostream &operator<<(std::ostream &operate,
                                   const LinkedList &list) {
