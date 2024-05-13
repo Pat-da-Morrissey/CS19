@@ -167,7 +167,7 @@ public:
   }
   LinkedList &operator=(std::initializer_list< T > list) {
     this->clear();
-    for (Node *cur = list.head_; cur; cur = cur->next) {
+    for (Node *cur = this->head_; cur; cur = cur->next) {
       push_back(cur->data);
     }
     return *this;
