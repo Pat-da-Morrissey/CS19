@@ -23,6 +23,14 @@ public:
     for (const T &val : init_list)
       this->push_back(val);
   }
+
+  LinkedList (const LinkedList &another){
+    Node *cur = another.head_;
+    for (size_t i = 0; i < another.size_; ++i){
+      this->push_back(cur->data);
+      cur = cur->next;
+    }
+  }
   ~LinkedList() {
     while (this->head_) {           // for every head
       Node *old_head = this->head_; // find the last head
@@ -167,8 +175,17 @@ public:
   }
   LinkedList &operator=(std::initializer_list< T > list) {
     this->clear();
-    for (Node *cur = this->head_; cur; cur = cur->next) {
-      push_back(cur->data);
+    for (auto element : list) {
+      push_back(element);
+    }
+    return *this;
+  }
+  LinkedList &operator=(const LinkedList &another) {
+    this->clear();
+    Node *that_cur = another.head_;
+    for (size_t i = 0; i < another.size_; ++i) {
+      push_back(that_cur->data);
+      that_cur = that_cur->next;
     }
     return *this;
   }

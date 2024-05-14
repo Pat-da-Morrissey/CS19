@@ -14,10 +14,10 @@ Integer::Integer(std::string number) {
   default_input = number;
   for (size_t i = number.size() - 1; i < number.size(); --i) {
     number_index.push_back(number[i]);
-    if (accepted_num.find(number[i]) == std::string::npos) {
-      std::cout << "error insert numbers only! error at: " << i << " "
-                << number.size() << '\n';
-    }
+    // if (accepted_num.find(number[i]) == std::string::npos) {
+    //   std::cout << "error insert numbers only! error at: " << i << " "
+    //             << number.size() << '\n';
+    // }
   }
 }
 
