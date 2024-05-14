@@ -40,8 +40,18 @@ template <typename T> class LinkedList {
   }
   std::size_t size() const { return size_; }
   bool empty() const { return (size_ == 0); }
-  T &front() const { return this->head_->data; }
-  T &back() const { return this->tail_->data; }
+
+  T &front() const {
+    if (size_ == 0) {
+      throw std::logic_error("The List is empty");
+    }
+    return this->head_->data; 
+  }
+  T &back() const { 
+    if (size_ == 0) {
+      throw std::logic_error("The List is empty");
+    }
+    return this->tail_->data; }
   void push_back(const T &val) {
     Node *new_node = new Node{val};
     if (this->size_ == 0) {
@@ -65,8 +75,8 @@ template <typename T> class LinkedList {
     ++this->size_;
   }
   void pop_front() {
-    if(size_ == 0){
-      return;
+    if (size_ == 0) {
+      throw std::logic_error("The List is empty");
     }
     if (size_ == 1) {
       delete head_;
@@ -82,6 +92,9 @@ template <typename T> class LinkedList {
     }
   }
   void pop_back() {
+    if (size_ == 0) {
+      throw std::logic_error("The List is empty");
+    }
     if (size_ == 1) {
       delete head_;
       this->head_ = this->tail_ = nullptr;
