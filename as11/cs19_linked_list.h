@@ -65,6 +65,9 @@ template <typename T> class LinkedList {
     ++this->size_;
   }
   void pop_front() {
+    if(size_ == 0){
+      return;
+    }
     if (size_ == 1) {
       delete head_;
       this->head_ = this->tail_ = nullptr;
