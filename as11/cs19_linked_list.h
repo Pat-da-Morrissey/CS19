@@ -24,9 +24,9 @@ public:
       this->push_back(val);
   }
 
-  LinkedList (const LinkedList &another){
+  LinkedList(const LinkedList &another) {
     Node *cur = another.head_;
-    for (size_t i = 0; i < another.size_; ++i){
+    for (size_t i = 0; i < another.size_; ++i) {
       this->push_back(cur->data);
       cur = cur->next;
     }
@@ -110,11 +110,11 @@ public:
   }
   void resize(std::size_t re_size, const T &val) {
     if (re_size < size_) {
-    std::size_t newsize = size_ - re_size;
+      std::size_t newsize = size_ - re_size;
       for (size_t i = 0; i < newsize; ++i)
         pop_back();
     }
-    if (re_size > size_){
+    if (re_size > size_) {
       std::size_t newsize = size_ + re_size;
       for (std::size_t i = size_; i < newsize; ++i)
         push_back(val);
@@ -146,19 +146,21 @@ public:
     }
   }
   void unique() {
-    for (Node *cur = this->head_->next; cur; cur = cur->next) {
-      if (cur->data == cur->prev->data) {
-        if (cur == this->tail_) { // special case for the tail statment
-          pop_back();
-          break;
-        } else {
-          Node *delet = cur->prev;
-          if (delet->prev != nullptr) {
-            delet->prev->next = cur;
-            cur->prev = delet->prev;
-            delete delet;
+    if (size_ > 0) {
+      for (Node *cur = this->head_->next; cur; cur = cur->next) {
+        if (cur->data == cur->prev->data) {
+          if (cur == this->tail_) { // special case for the tail statment
+            pop_back();
+            break;
           } else {
-            pop_front();
+            Node *delet = cur->prev;
+            if (delet->prev != nullptr) {
+              delet->prev->next = cur;
+              cur->prev = delet->prev;
+              delete delet;
+            } else {
+              pop_front();
+            }
           }
         }
       }
@@ -172,7 +174,7 @@ public:
       pop_front();
     }
   }
-  LinkedList &operator=(std::initializer_list< T > list) {
+  LinkedList &operator=(std::initializer_list<T> list) {
     this->clear();
     for (auto element : list) {
       push_back(element);
@@ -194,7 +196,7 @@ public:
     } else {
       Node *that_cur = another.head_;
       for (Node *this_cur = this->head_; this_cur; this_cur = this_cur->next) {
-        if(this_cur->data != that_cur->data){
+        if (this_cur->data != that_cur->data) {
           return false;
         }
         that_cur = that_cur->next;
@@ -220,4 +222,4 @@ public:
 
 } // namespace cs19
 
-#endif  // as11_cs19_linked_list_H_
+#endif // as11_cs19_linked_list_H_
