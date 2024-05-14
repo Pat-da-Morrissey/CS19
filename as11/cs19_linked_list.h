@@ -45,9 +45,9 @@ template <typename T> class LinkedList {
     if (size_ == 0) {
       throw std::logic_error("The List is empty");
     }
-    return this->head_->data; 
+    return this->head_->data;
   }
-  T &back() const { 
+  T &back() const {
     if (size_ == 0) {
       throw std::logic_error("The List is empty");
     }
