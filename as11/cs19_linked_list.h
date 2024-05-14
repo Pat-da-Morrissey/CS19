@@ -156,10 +156,10 @@ public:
           if (delet->prev != nullptr) {
             delet->prev->next = cur;
             cur->prev = delet->prev;
+            delete delet;
           } else {
-            head_ = cur;
+            pop_front();
           }
-          delete delet;
         }
       }
     }
