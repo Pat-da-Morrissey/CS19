@@ -8,16 +8,16 @@ namespace cs19 {
 template <typename T> class LinkedList {
   // private members:
   struct Node {
-    T data;               // actual value for list element
-    Node *next = nullptr; // link to next node
-    Node *prev = nullptr; // link to previous node
+    T data;
+    Node *next = nullptr;
+    Node *prev = nullptr;
   };
   Node *head_ = nullptr;
   Node *tail_ = nullptr;
   std::size_t size_ = 0;
 
-public:
-  LinkedList(){};
+ public:
+  LinkedList(){}
 
   LinkedList(std::initializer_list<T> init_list) {
     for (const T &val : init_list)
@@ -32,10 +32,10 @@ public:
     }
   }
   ~LinkedList() {
-    while (this->head_) {           // for every head
-      Node *old_head = this->head_; // find the last head
-      this->head_ = old_head->next; // reassign the next
-      delete old_head;              // delete
+    while (this->head_) {            // for every head
+      Node *old_head = this->head_;  // find the last head
+      this->head_ = old_head->next;  // reassign the next
+      delete old_head;               // delete
     }
   }
   std::size_t size() const { return size_; }
@@ -128,7 +128,7 @@ public:
   void remove(const T &val) {
     for (Node *cur = this->head_; cur; cur = cur->next) {
       if (val == cur->data) {
-        if (cur == this->tail_) { // special case for the tail statment
+        if (cur == this->tail_) {
           pop_back();
           break;
         } else {
@@ -149,7 +149,7 @@ public:
     if (size_ > 0) {
       for (Node *cur = this->head_->next; cur; cur = cur->next) {
         if (cur->data == cur->prev->data) {
-          if (cur == this->tail_) { // special case for the tail statment
+          if (cur == this->tail_) {
             pop_back();
             break;
           } else {
@@ -220,6 +220,6 @@ public:
   }
 };
 
-} // namespace cs19
+}  // namespace cs19
 
-#endif // as11_cs19_linked_list_H_
+#endif  // as11_cs19_linked_list_H_
