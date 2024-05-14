@@ -1,5 +1,5 @@
-#ifndef file
-#define file
+#ifndef as11_cs19_linked_list_H_
+#define as11_cs19_linked_list_H_
 #include <initializer_list>
 #include <iostream>
 
@@ -221,4 +221,4 @@ public:
 
 } // namespace cs19
 
-#endif
+#endif  // as11_cs19_linked_list_H_
