@@ -109,22 +109,21 @@ public:
     }
   }
   void resize(std::size_t re_size, const T &val) {
-    std::size_t newsize = size_ - re_size;
     if (re_size < size_) {
-      for (size_t i = 0; i < newsize; ++i) {
+    std::size_t newsize = size_ - re_size;
+      for (size_t i = 0; i < newsize; ++i)
         pop_back();
-      }
-    } else {
-      for (std::size_t i = 0; i < newsize; ++i) {
+    }
+    if (re_size > size_){
+      std::size_t newsize = size_ + re_size;
+      for (std::size_t i = size_; i < newsize; ++i)
         push_back(val);
-      }
     }
   }
   void clear() {
     size_t size = size_;
-    for (size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < size; ++i)
       pop_back();
-    }
   }
   void remove(const T &val) {
     for (Node *cur = this->head_; cur; cur = cur->next) {
