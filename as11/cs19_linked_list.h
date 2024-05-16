@@ -148,15 +148,14 @@ template <typename T> class LinkedList {
           pop_back();
           break;
         } else {
-          Node *delet = cur;
-          if (delet->prev != nullptr) {
-            cur->prev->next = delet->next;
-            cur->next->prev = delet->prev;
+          Node *delet = cur->prev;
+          if (delet != nullptr) {
+            delet->prev->next = cur;
+            cur->prev = delet->prev;
+            delete delet;
           } else {
-            head_ = cur->next;
+            pop_front();
           }
-          cur = cur->next;
-          delete delet;
         }
       }
     }
