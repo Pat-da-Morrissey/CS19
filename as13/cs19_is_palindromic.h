@@ -1,3 +1,5 @@
+#ifndef as13_is_palindromic_H_
+#define as13_is_palindromic_H_
 #include <cmath>
 
 namespace cs19 {
@@ -26,7 +28,11 @@ bool is_palindromic(UnsignedInteger val, bool leading_zero = false) {
     val -= (last * pow(10, size - 1));
     val /= 10;
     return is_palindromic(val, leading_zero);
+  } else {
+    return false;
   }
   return false;
 }
-} // namespace cs19
+}  // namespace cs19
+
+#endif
