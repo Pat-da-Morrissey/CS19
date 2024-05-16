@@ -1,5 +1,4 @@
 #include <cmath>
-#include <iostream>
 
 namespace cs19 {
 
